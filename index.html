@@ -28,7 +28,7 @@ button{border:0;border-radius:999px;padding:11px 20px;font:700 14px inherit;font
 table{width:100%;border-collapse:collapse;background:#fff}td{border:1.5px solid #c4b5fd;padding:2px 7px}td.h{background:#ede9fe;font-weight:700;width:17%}
 .lorow{display:flex;gap:8px;align-items:center;margin:3px 0}
 .lo{color:#dc2626;font-weight:800;font-size:1.12em;white-space:nowrap;border:2px solid #dc2626;border-radius:8px;padding:0 6px;background:#fff1f2}
-.lorow img{max-width:560px;max-height:80px;min-width:0}
+.lorow .lotx{flex:1;min-width:0}
 .map{position:relative;height:200px}.map svg{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;transform:translate(-50%,-50%);border-radius:14px;padding:3px 10px;font-weight:700;text-align:center;max-width:220px;border:2px solid;background:#fff;line-height:1.3}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -51,9 +51,10 @@ table{width:100%;border-collapse:collapse;background:#fff}td{border:1.5px solid 
 <label>Date / நாள்<input id="dt" type="date"></label>
 </div>
 <div class="btns"><button id="make">✨ Create lesson / உருவாக்கு</button><button id="pdf">⬇ Download PDF</button><button id="print">🖨 Print</button></div>
-<div id="msg">Classes 6 and 7: Term 3 only. Tap any text in the pages to edit it before printing.<br>LO numbers: from the TN learning-outcome compilation (Padasalai.net). Check lesson content against your textbook.</div></div>
+<div id="msg">Classes 6 and 7: Term 3 only. Tap any text in the pages to edit it before printing.<br>LO numbers and wording: from the TN learning-outcome compilation (Padasalai.net). Check lesson content against your textbook.</div></div>
 <div id="wrap"><div id="pages"></div></div>
 <script>const D=[],LO={E:{},T:{}};</script>
+<script src="lo_en.js"></script><script src="lo_ta.js"></script>
 <script src="data1.js"></script>
 <script src="data2.js"></script>
 <script>
@@ -104,7 +105,7 @@ function build(){
  const m=$('med').value,l=L[m],c=$('cl').value,s=$('br').value,i=+$('ls').value;
  const d=D.filter(x=>x.c==c&&x.s==s)[i],x=d[m],codes=m=='E'?d.lo:d.lot,terms=x.k.map(k=>esc(k[0])),defs=x.k.map(k=>esc(k[1])),title=esc(x.t);
  const bi=m=='E'?0:1,dt=$('dt').value.split('-').reverse().join('/')||'___ / ___ / ______';
- const lo=codes.length?codes.map(n=>`<div class="lorow"><span class="lo">LO ${n}</span>${LO[m][n]?`<img src="data:image/png;base64,${LO[m][n]}" alt="LO ${n}">`:''}</div>`).join(''):`<div class="lorow"><span class="lo">LO – nil</span> ${l.nil}</div>`;
+ const lo=codes.length?codes.map(n=>`<div class="lorow"><span class="lo">LO ${n}</span>${LO[m][n]?`<span class="lotx">${esc(LO[m][n])}</span>`:''}</div>`).join(''):`<div class="lorow"><span class="lo">LO – nil</span> ${l.nil}</div>`;
  const tl=terms.join(', '),n=terms.length;
  const row=(a,b,c2,d2)=>`<tr><td class="h">${a}</td><td>${b}</td><td class="h">${c2}</td><td>${d2}</td></tr>`;
  const p1=`<div class="title">${art[s]}<div><b>${l.nol}</b>${l.ss} – ${BR[s][bi]}</div>${kids}</div>
